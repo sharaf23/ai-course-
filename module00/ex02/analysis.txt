@@ -1,0 +1,93 @@
+# Lease notice and forbidden clauses: corrected analysis
+
+*Today's date for this analysis: **8 December 7419**. Weekdays are omitted because the documents give no fictional calendar to work them out.*
+
+## 1. NOTICE PERIOD IN THE LEASE
+
+| Source | What it says |
+|---|---|
+| Lease, **Article 6.1** | You may end the agreement at any time with a notice period of **three (3) months**. Notice may be given by recorded delivery with acknowledgement of receipt, by bailiff's notice, or by hand delivery against a signed receipt. |
+| Housing Code, **Article L-212** | Three months is the standard tenant notice period, *"except in the cases provided for in Article L-213."* |
+
+**Important:** under Article L-210, the Code's provisions are mandatory, and *"no contract may depart from them to the detriment of the tenant."* The lease's three-month clause therefore cannot take away your right to a reduced notice period under L-213.
+
+## 2. REDUCED NOTICE PERIOD
+
+- **Possible:** **Yes.** The notice period is **one month**.
+- **Reason(s):**
+  - **Definite reason:** the home is in a high-demand rental area (L-213, 1°).
+  - **Possible additional reason:** relocation by your employer (L-213, 2°). This applies only with formal evidence that Lumio relocated you.
+- **Article(s) of the Housing Code:** L-213 (1°, and possibly 2°), with the appendix to Book II, Title I.
+
+| Status | Reason | Exact text (Housing Code, Article L-213) | Application to your case |
+|---|---|---|---|
+| ✅ **Definite** | High-demand rental area | *"1° the home is located in a high-demand rental area, as listed in the appendix to this title;"* | Your flat is at 27 Towel Avenue, Light City, Ursa Minor Beta (lease, section II). The appendix lists *"Light City (Ursa Minor Beta)"*. This ground stands on its own and is enough to get one month. |
+| ⚠️ **Possible additional** | Relocation by employer | *"2° the tenant gets a first job, is relocated by their employer, loses their job, or finds a new job after losing one;"* | This applies only if you have **formal evidence** that Lumio relocated you, such as a written notice of transfer to Magrathea. Your decision to follow the company is not proof on its own. |
+
+### Proof required
+
+The final paragraph of Article L-213 says:
+
+> *"A tenant who claims a reduced notice period must state the reason in their notice letter and provide proof of it when sending the letter. Otherwise, the three-month notice period applies."*
+
+| Obligation | Source |
+|---|---|
+| State the reason in the notice letter | L-213 (stated in the Code) |
+| Provide the proof **when sending** the letter | L-213 (stated in the Code) |
+| If either is missing, the period is three months | L-213 (stated in the Code) |
+| What kind of document counts as proof | **Not specified** in the Code |
+
+The Code doesn't say what proof looks like, so these are my suggestions:
+- **For 1° (definite):** cite the flat's Light City address and the Housing Code appendix. You could attach a copy of the lease page that shows the address.
+- **For 2° (only if available):** attach Lumio's formal relocation document. If you don't have one, rely on 1° alone.
+
+## 3. EARLIEST DEPARTURE
+
+- **Letter sent:** today, **8 December 7419**
+- **Estimated receipt by the landlord:** in **3 days**, about **11 December 7419**. ⚠️ *This is an assumption. Neither document says how long delivery takes.*
+- **Earliest possible departure (end of notice):** about **11 January 7420**
+- **Compatible with the move in 5 weeks:** **Yes.** The margin is about **one day**.
+- **Explanation:**
+
+| Step | Date | Basis |
+|---|---|---|
+| Letter sent (recorded delivery) | 8 Dec 7419 | Your plan |
+| Landlord receives the letter | ~11 Dec 7419 | ⚠️ **Assumption** (3-day delivery) |
+| Notice period starts | Day of receipt, ~11 Dec 7419 | **L-214:** the notice period *"starts on the day the landlord RECEIVES the notice letter."* |
+| Notice period ends (1 month) | ~11 Jan 7420 | **L-213** (one month). The date arithmetic is mine. |
+| Your move (8 Dec 7419 + 35 days) | **12 Jan 7420** | Your stated plan. The arithmetic is mine. |
+
+### Delivery time and margin
+- The documents give **no delivery time**. The 3-day figure is an estimate used only for this calculation.
+- If receipt takes 4 days (12 Dec 7419), the notice ends on about 12 Jan 7420, the same day as your move.
+- If receipt takes 5 days or more, the notice ends after you have left. Under **L-215**, you owe rent and charges until the notice ends. The exception is if a new tenant moves in earlier with the landlord's agreement.
+- Article L-214 sets out three valid methods of notice: recorded delivery with acknowledgement of receipt, bailiff's notice, or hand delivery against a signed receipt. With hand delivery or a bailiff's notice, the receipt date is the day the letter is delivered. That date then starts the notice period.
+- I count "one month" from the receipt date to the same date in the following month. The Code doesn't specify a counting method.
+
+### Financial comparison: three months vs. one month
+
+| | One-month notice (L-213) | Three-month notice (lease 6.1 / L-212) |
+|---|---|---|
+| Notice ends (receipt ~11 Dec 7419) | ~11 Jan 7420 | ~11 Mar 7420 |
+| Compatible with a move on 12 Jan 7420 | Yes | No |
+| Extra rent compared with one month | €0 | **2 months × €2,050 = €4,100** |
+
+€2,050 is the monthly total from lease section IV: €1,890 rent plus €160 charges.
+
+## 4. FORBIDDEN CLAUSES
+
+| Lease clause (article) | What it says | Housing Code article that forbids it |
+|---|---|---|
+| **Article 4.1** (Method of payment) | Rent must be paid **exclusively by direct debit**. | **L-220 a)**: forbids requiring the tenant to pay rent by direct debit. |
+| **Article 4.2** (Late payment) | Any late payment automatically triggers a **10% penalty per week** of delay. | **L-220 b)**: forbids penalties or fines for late payment of rent or charges. |
+| **Article 7.3** (Insurance) | You must insure the home **exclusively with Vogon Insurance**. | **L-220 d)**: forbids requiring insurance with an insurer chosen by the landlord. |
+| **Article 7.5** (Pets) | Keeping **any pet whatsoever** is forbidden. | **L-220 c)**: forbids banning pets, except species classified as dangerous (e.g. the Ravenous Bugblatter Beast of Traal). |
+
+**Effect (L-220, last paragraph):** each of these clauses is "deemed unwritten" and has no effect. The rest of the lease still applies.
+
+### Clauses checked and not forbidden by L-220
+- **Article 6.1 (three-month notice):** this matches the default in L-212. Because of L-210, it cannot override your right to the one-month notice under L-213.
+- **Section VIII (inventory of fixtures):** the inventory is drawn up jointly, and the lease doesn't charge you for it. L-220 e) would apply only if you were made to pay for an inventory carried out by the landlord.
+- **Section VII (no alterations without written consent; quarterly form VG-27b):** neither is forbidden by the extract. The alterations rule matches L-218, and you may still paint or put up shelves freely.
+
+*This analysis uses only the two documents provided. I'm not a lawyer, so check with a housing advisor before relying on it.*
