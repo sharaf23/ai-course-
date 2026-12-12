@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Move Planner</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #6b7785;
+    --accent: #2f6fed;
+    --accent-dark: #2358c4;
+    --done: #2e9e5b;
+    --danger: #d64545;
+    --border: #e1e6ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.4;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.6rem;
+    text-align: center;
+    margin: 8px 0 20px;
+  }
+  h2 {
+    font-size: 1.05rem;
+    margin: 0 0 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .unit {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px 4px;
+  }
+  .unit .num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+  }
+  .unit .label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .target {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .finished {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--done);
+    padding: 12px 0;
+  }
+  [hidden] { display: none !important; }
+
+  /* Progress */
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .progress-head strong { font-size: 1.3rem; }
+  .bar {
+    width: 100%;
+    height: 14px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--done);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-sub {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Add form */
+  form {
+    display: flex;
+    gap: 8px;
+  }
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  input[type="text"]:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .add-btn {
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .add-btn:hover { background: var(--accent-dark); }
+  .error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin: 8px 0 0;
+    min-height: 1.2em;
+  }
+
+  /* Task list */
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  li:last-child { border-bottom: none; }
+  li input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--done);
+  }
+  li label {
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+    cursor: pointer;
+  }
+  li.done label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .del-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--danger);
+    border-radius: 6px;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+  .del-btn:hover { background: #fdecec; }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    margin: 8px 0;
+  }
+
+  @media (max-width: 420px) {
+    body { padding: 10px; }
+    h1 { font-size: 1.35rem; }
+    .unit .num { font-size: 1.4rem; }
+    .unit .label { font-size: 0.65rem; }
+    .card { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>🏠 House Move Planner</h1>
+
+  <section class="card" aria-labelledby="cd-title">
+    <h2 id="cd-title">Countdown to moving day</h2>
+    <div id="countdown" class="countdown" aria-live="off">
+      <div class="unit"><span class="num" id="days">0</span><span class="label">Days</span></div>
+      <div class="unit"><span class="num" id="hours">00</span><span class="label">Hours</span></div>
+      <div class="unit"><span class="num" id="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="unit"><span class="num" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+    <div id="finished" class="finished" hidden>It's moving time!</div>
+    <p class="target">Moving day: 15 January 2027, 08:00 AM</p>
+  </section>
+
+  <section class="card" aria-labelledby="pr-title">
+    <h2 id="pr-title">Progress</h2>
+    <div class="progress-head">
+      <strong id="percent">0%</strong>
+      <span id="count" class="progress-sub" style="margin:0">0 of 0 tasks done</span>
+    </div>
+    <div class="bar" role="progressbar" id="bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="bar-fill" id="fill"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tk-title">
+    <h2 id="tk-title">Tasks</h2>
+    <form id="task-form" autocomplete="off">
+      <input type="text" id="task-input" placeholder="Add a task (e.g. Pack the kitchen)" maxlength="200" aria-label="New task">
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+    <ul id="task-list"></ul>
+    <p class="empty" id="empty">No tasks yet. Add your first one above.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Countdown ----------
+  // Local time: year, month (0 = January), day, hour, minute, second
+  var target = new Date(2027, 0, 15, 8, 0, 0).getTime();
+
+  var elDays = document.getElementById("days");
+  var elHours = document.getElementById("hours");
+  var elMinutes = document.getElementById("minutes");
+  var elSeconds = document.getElementById("seconds");
+  var elCountdown = document.getElementById("countdown");
+  var elFinished = document.getElementById("finished");
+  var timerId = null;
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      elCountdown.hidden = true;
+      elFinished.hidden = false;
+      if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      return;
+    }
+    elCountdown.hidden = false;
+    elFinished.hidden = true;
+    var totalSeconds = Math.floor(diff / 1000);
+    var days = Math.floor(totalSeconds / 86400);
+    var hours = Math.floor((totalSeconds % 86400) / 3600);
+    var minutes = Math.floor((totalSeconds % 3600) / 60);
+    var seconds = totalSeconds % 60;
+    elDays.textContent = days;
+    elHours.textContent = pad(hours);
+    elMinutes.textContent = pad(minutes);
+    elSeconds.textContent = pad(seconds);
+  }
+
+  tick();
+  timerId = setInterval(tick, 1000);
+
+  // ---------- Tasks ----------
+  var STORAGE_KEY = "houseMoveTasks.v1";
+  var tasks = [];
+
+  var form = document.getElementById("task-form");
+  var input = document.getElementById("task-input");
+  var list = document.getElementById("task-list");
+  var emptyMsg = document.getElementById("empty");
+  var errorMsg = document.getElementById("error");
+  var elPercent = document.getElementById("percent");
+  var elCount = document.getElementById("count");
+  var elFill = document.getElementById("fill");
+  var elBar = document.getElementById("bar");
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      if (Array.isArray(data)) {
+        tasks = data.filter(function (t) {
+          return t && typeof t.text === "string" && typeof t.id === "string";
+        }).map(function (t) {
+          return { id: t.id, text: t.text, done: !!t.done };
+        });
+      }
+    } catch (e) {
+      tasks = [];
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch (e) {
+      /* storage unavailable: the app still works for this session */
+    }
+  }
+
+  function newId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  function updateProgress() {
+    var total = tasks.length;
+    var done = tasks.filter(function (t) { return t.done; }).length;
+    var pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    elPercent.textContent = pct + "%";
+    elCount.textContent = done + " of " + total + " task" + (total === 1 ? "" : "s") + " done";
+    elFill.style.width = pct + "%";
+    elBar.setAttribute("aria-valuenow", pct);
+  }
+
+  function render() {
+    list.innerHTML = "";
+    tasks.forEach(function (task) {
+      var li = document.createElement("li");
+      if (task.done) li.className = "done";
+
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = task.done;
+      cb.id = "cb-" + task.id;
+      cb.addEventListener("change", function () {
+        task.done = cb.checked;
+        save();
+        render();
+      });
+
+      var label = document.createElement("label");
+      label.htmlFor = cb.id;
+      label.textContent = task.text;
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "del-btn";
+      del.textContent = "Delete";
+      del.setAttribute("aria-label", "Delete task: " + task.text);
+      del.addEventListener("click", function () {
+        tasks = tasks.filter(function (t) { return t.id !== task.id; });
+        save();
+        render();
+      });
+
+      li.appendChild(cb);
+      li.appendChild(label);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+
+    emptyMsg.hidden = tasks.length !== 0;
+    updateProgress();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (text === "") {
+      errorMsg.textContent = "Please type a task before adding it.";
+      input.focus();
+      return;
+    }
+    errorMsg.textContent = "";
+    tasks.push({ id: newId(), text: text, done: false });
+    input.value = "";
+    save();
+    render();
+    input.focus();
+  });
+
+  input.addEventListener("input", function () {
+    if (errorMsg.textContent) errorMsg.textContent = "";
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+CLEANING DONE
+Duplicates removed: 7 (IDs: 1062, 1063, 1064, 1065, 1066, 1067, 1068)
+- Preserved the original earlier records (IDs: 1040, 1028, 1056, 1045, 1016, 1008, 1039) and recovered the missing email contact (workshop.vega@mail.gal) from duplicate ID 1068 into original ID 1039 before removal.
+- Standardised all 68 client names by trimming leading/trailing spaces and fixing ALL-CAPS formatting (e.g., LIGHTS ORION -> Lights Orion, BOUTIQUE STELLAR -> Boutique Stellar).
+- Standardised planet names across 6 canonical planets: Betelgeuse V, Ursa Minor Beta, Magrathea, Santraginus V, Vogsphere, and Han Wavel (e.g., UMB / Ursa Minor β -> Ursa Minor Beta, Bételgeuse V / betelgeuse 5 -> Betelgeuse V, Santraginus 5 -> Santraginus V, Han-Wavel -> Han Wavel, magrathéa -> Magrathea, Vogsphère -> Vogsphere).
+- Converted all last_order dates from mixed formats (DD.MM.YY, DD/MM/YYYY, Month DD, YYYY) into strict ISO YYYY-MM-DD galactic format.
+- Cleaned revenue_last_year into plain numeric values (removed "EUR", "€", spaces, converted decimal commas to dots, and set empty/missing revenue cells to 0.00).
+- Normalised status values into lowercase "active" (from ACTIVE, Active, actif, yes) and "inactive" (from INACTIVE, Inactive, inactif, no).
+
+ACTIVE CLIENTS TO FOLLOW UP
+id | Client | Planet
+1002 | Space Zenith | Betelgeuse V
+1003 | Studio Zenith | Betelgeuse V
+1007 | Gallery Arcturus | Betelgeuse V
+1013 | Studio Celestial | Betelgeuse V
+1017 | Decor Nebula | Ursa Minor Beta
+1020 | Studio Quasar | Ursa Minor Beta
+1022 | Space Comet | Ursa Minor Beta
+1023 | Counter Zenith | Ursa Minor Beta
+1053 | Workshop Eclipse | Han Wavel
+1054 | Boutique of the North | Han Wavel
+
+RECOMMENDATIONS FOR MAREK
+1. Protect top-tier accounts and prioritise core markets: Santraginus V (€246,952.27; 23.3%) and Vogsphere (€243,874.30; 23.0%) generate nearly half (46.3%) of Lumio's €1,059,764.79 total revenue, while the top 5 clients alone account for €392,945.12 (37.1%). Assign dedicated key-account check-ins to Decor Arcturus (€83,963.23), Lights Orion (€80,896.51), Lights Arcturus (€80,642.40), Bazaar Eclipse (€74,358.10), and Decor Zenith (€73,084.88) during the Magrathea transition to prevent supply disruptions.
+2. Launch an immediate win-back campaign on Magrathea and Han Wavel: Although 12 accounts are marked inactive, 10 of them placed orders in 7418 worth €146,923.53 combined. In particular, Magrathea (Lumio's new headquarters) has €46,638.44 in inactive revenue from a single client (Decor Orion, ID 1033, 44.1% of Magrathea's total), and Han Wavel has €39,631.37 in inactive revenue (47.8% of the planet's revenue, led by Bazaar Pulsar at €26,815.06 and Counter Orion at €12,816.31).
+3. Re-engage dormant active accounts and audit CRM data entry: 10 active clients have placed zero orders since before 7418-01-01 (4 on Betelgeuse V, 4 on Ursa Minor Beta, and 2 on Han Wavel). Sales reps should run a post-move catalogue outreach for the AUBE range to reactivate them or reclassify non-responsive accounts, while enforcing dropdown validation for planet names, status, and currency fields to prevent future duplicates.

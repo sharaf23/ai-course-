@@ -1,0 +1,41 @@
+1. SPENDING BY CATEGORY
+| Category | 3 months ago | 2 months ago | Last month | Total |
+|----------|-------------:|-------------:|-----------:|------:|
+| Housing | 2145.40 | 2152.10 | 2138.60 | 6436.10 |
+| Food | 570.95 | 847.60 | 578.60 | 1997.15 |
+| Transport | 224.40 | 268.80 | 224.40 | 717.60 |
+| Subscriptions | 120.97 | 120.97 | 153.96 | 395.90 |
+| Leisure | 277.00 | 387.90 | 117.00 | 781.90 |
+| Insurance | 134.00 | 134.00 | 134.00 | 402.00 |
+| Health | 23.80 | 0.00 | 15.40 | 39.20 |
+| School | 0.00 | 0.00 | 197.60 | 197.60 |
+| Other / Moving | 0.00 | 0.00 | 54.90 | 54.90 |
+| Total | 3496.52 | 3911.37 | 3614.46 | 11022.35 |
+
+Note: only expenses are counted; salary transfers are excluded.
+
+2. ANOMALIES
+- 2 months ago, day 14: "CARD HYPERION SUPERMARKET -132.40" appears twice on the same day with the same amount. Likely duplicate charge: 132.40 € to check/recover.
+- StreamGalaxy: two debits on day 12 every month. In the first two months both are -12.99; last month they are -15.99 and -12.99. If there is only one subscription, one -12.99 is a duplicate, and the change to -15.99 (+3.00) should be checked.
+- Fuel Orbital Station 7: 2 months ago was -112.80, while the other months are -68.40. Extra 44.40 € compared with the usual amount; check the receipt.
+- Last month: new subscription "GALACTIC PRIME MONTHLY SUBSCRIPTION -29.99" not seen before. Verify if it is wanted; cancel if not.
+
+3. CONCRETE SAVINGS
+1. Cancel the duplicate StreamGalaxy charge: 12.99 × 12 = 155.88 €/year.
+2. Cancel Light City Residence Parking after the move if no parking is needed: 60.00 × 12 = 720.00 €/year.
+3. Cancel Zaphod Fitness Club Light City after the move / replace with a cheaper local option: 45.00 × 12 = 540.00 €/year.
+Total estimated saving: 1415.88 €/year.
+
+4. FORECAST MONTHLY BUDGET ON MAGRATheA
+| Category | Forecast €/month | Basis |
+|----------|-----------------:|-------|
+| Housing | 1745.37 | New rent 1650 including charges + average electricity 95.37 |
+| Food | 665.72 | Average of the 3 months |
+| Transport | 179.20 | Average transport 239.20 − Light City parking 60 |
+| Subscriptions | 118.98 | Average 131.97 − duplicate StreamGalaxy 12.99 |
+| Leisure | 215.63 | Average 260.63 − Zaphod Fitness 45 |
+| Insurance | 134.00 | Average of the 3 months |
+| Health | 13.07 | Average of the 3 months |
+| School | 117.30 | Canteen 110 + stationery 87.60/12 |
+| Other / Moving | 0.00 | One-off moving expense excluded |
+| Total | 3189.27 | Forecast monthly expenses |
