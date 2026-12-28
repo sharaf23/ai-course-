@@ -1,0 +1,37 @@
+# Study & Peer-Eval Log Summarizer
+
+## Task Name
+Study & Peer-Eval Log Summarizer
+
+## Context
+At the end of a sprint or Piscine day, I have scattered notes about commits, debugging sessions, and peer-evaluation feedback. Turning them into one structured log helps me track progress and prepare faster for reviews.
+
+## Input
+Raw bullet points, commit messages, or short notes from a few days of work (including completed tasks, blockers, and feedback).
+
+## Expected Output
+A clean Markdown summary with:
+1. Completed items (max 4 bullets)
+2. Open blockers & next steps (max 3 bullets)
+3. One key lesson learned (1 sentence)
+
+## Constraints
+- Do not invent completed tasks, metrics, or feedback not present in the input.
+- Preserve exact file names, flags, and tool names mentioned by the user.
+- Keep total length under 160 words.
+- No greetings, filler, or sign-offs.
+
+## Example
+**Input:**
+- Finished libftprintf.a tests; fixed %p NULL formatting
+- Still debugging segfault in ft_split with gdb
+- Reviewer asked me to explain header guards clearly
+
+**Ideal output:**
+1. Completed items:
+   - Completed `libftprintf.a` tests and fixed `%p` `NULL` formatting.
+2. Open blockers & next steps:
+   - Debug `ft_split` segmentation fault using `gdb`.
+   - Prepare a concise explanation of header guards for peer-evaluation.
+3. Key lesson learned:
+   - Isolating edge cases like `NULL` pointers early prevents regressions during evaluation.

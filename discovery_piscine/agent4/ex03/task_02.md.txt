@@ -1,0 +1,10 @@
+## Tool 02
+
+**Prompt used to generate tool_02.py:**
+Based on tool_template.py and the task_02.md specification, generate tool_02.py as Study & Peer-Eval Log Summarizer using TOOL_02_OUTPUT markers. Set temperature to 0.25 and max_tokens to 450, enforce multi-line input, preserve exact file/flag/tool names, prohibit fabricated metrics or greetings, and return cleanly with an info message if dashboard/index.html is not yet present.
+
+**How this prompt differed from the one you wrote in Exercise 01 and why:**
+It explicitly locked in the token budget (max_tokens=450), marker name (TOOL_02_OUTPUT), and safe missing-HTML handling up front instead of fixing them after the first run, reducing trial-and-error.
+
+**How this tool complements the first one in your daily life (2 sentences):**
+Tool 01 handles immediate tactical debugging when a build or crash blocks me in the terminal. Tool 02 zooms out afterward to turn those fixes, commits, and review notes into a structured summary for peer-evaluation.

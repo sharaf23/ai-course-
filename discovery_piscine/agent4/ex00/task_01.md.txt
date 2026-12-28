@@ -1,0 +1,35 @@
+# C & Linux Error Explainer
+
+## Task Name
+C & Linux Error Explainer
+
+## Context
+I hit compiler warnings, segmentation faults, or package manager errors while working on C projects and Linux environments. Having a structured breakdown saves me from re-reading noisy terminal logs and helps me fix the root cause faster.
+
+## Input
+A raw terminal error snippet (such as `gcc`/`cc` output with `-Wall -Wextra -Werror`, a `gdb` backtrace/crash line, or an `apt` dependency error), optionally with the relevant 1-5 lines of source code.
+
+## Expected Output
+A concise Markdown diagnosis in English with:
+1. Root cause (1 sentence)
+2. Exact location/symbol affected
+3. Concrete fix (bulleted, max 3 bullets)
+4. Verification command to re-test
+
+## Constraints
+- Never invent line numbers, file names, or code not present in the input.
+- Do not rewrite an entire function unless requested; keep fixes minimal.
+- State explicitly if the snippet is truncated and missing context.
+- No greetings, filler, or sign-offs.
+
+## Example
+**Input:**
+src/ft_strlen.c:12:9: error: returning 'int' from a function with return type 'size_t' [-Werror=return-type]
+
+**Ideal output:**
+1. Root cause: The function returns an `int` expression where `size_t` is required, and `-Werror` treats the warning as a build failure.
+2. Exact location: `src/ft_strlen.c`, line 12.
+3. Concrete fix:
+   - Cast or change the local counter/return value to `size_t` (or `return (0);` with matching type).
+   - Re-check signed/unsigned comparisons in the same function.
+4. Verification command: `cc -Wall -Wextra -Werror -c src/ft_strlen.c`

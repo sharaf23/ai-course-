@@ -1,0 +1,10 @@
+## Tool 01
+
+**Prompt used to generate tool_01.py:**
+Based on tool_template.py, generate tool_01.py implementing the C & Linux Error Explainer specification. Use multi-line input for terminal/gdb errors, set temperature to 0.2 to avoid hallucinated lines or symbols, keep the exact 4-part output format with no greetings, and safely skip HTML injection if dashboard/index.html is not present yet (while injecting between TOOL_01_OUTPUT_START and TOOL_01_OUTPUT_END when present).
+
+**What you had to fix and how many iterations it took:**
+1 iteration (adjusted input handling from single-line input() to multi-line input and guarded inject_into_dashboard() for ex01/ before dashboard/index.html exists).
+
+**Why this tool is useful for you specifically (2 sentences):**
+It cuts through noisy -Wall -Wextra -Werror compiler output and gdb crashes to isolate the exact root cause and verification command in seconds. Enforcing a no-invention constraint keeps me from chasing fabricated fixes during debugging.
